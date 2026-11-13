@@ -23,16 +23,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css">
-  <script src="../js/main.js" defer></script>
+  <link rel="preload" as="image" href="../assets/img/wash-prerender.webp" media="(min-width: 601px)">
+  <link rel="preload" as="image" href="../assets/img/wash-prerender-portrait.webp" media="(max-width: 600px)">
+  <link rel="stylesheet" href="../css/styles.css?v=12">
+  <script src="../js/limewash.js?v=4" defer></script>
+  <script src="../js/main.js?v=14" defer></script>
 </head>
-<body>
+<body class="theme-wash">
+  <div class="wash-layer" aria-hidden="true"><canvas></canvas></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
+    <div class="header-wash" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <a class="brand" href="../" aria-label="Vitruvian Lime home">
-        <img src="../assets/img/mark-teal.png" alt="" width="38" height="43">
+        <img src="../assets/img/mark-gold.png" alt="" width="38" height="43">
         <span>Vitruvian Lime</span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
@@ -49,7 +54,6 @@
 
   <main id="main">
     <section class="page-hero">
-      <img src="../assets/img/lime-in-stone.webp" srcset="../assets/img/lime-in-stone-800.webp 800w, ../assets/img/lime-in-stone.webp 1400w" sizes="(max-width: 860px) 50vw, 100vw" alt="" width="1400" height="933">
       <div class="wrap">
         <span class="eyebrow">About us</span>
         <h1>Our journey</h1>
@@ -57,8 +61,8 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap split split--wide-text">
+    <section class="section section--intro">
+      <div class="wrap">
         <div class="reveal">
           <span class="eyebrow">Who we are</span>
           <p class="pull-quote">We believe the best way to protect the past is to work with it, not against it.</p>
@@ -66,9 +70,6 @@
           <p>Our materials are rooted in traditional methods, using natural, breathable lime that allows buildings to age as they were meant to. They work with the structure, not over it, preserving texture, character and integrity while offering lasting protection.</p>
           <p>Sustainability sits at the core of what we do. By choosing materials that are low-impact, long-lasting and compatible with historic surfaces, we help reduce unnecessary repairs and protect what already exists.</p>
           <p>This is more than a finish. It’s a considered approach to conservation, one that respects craftsmanship, values longevity, and supports the preservation of our cultural heritage for generations to come.</p>
-        </div>
-        <div class="reveal">
-          <img src="../assets/img/country-house.webp" alt="An ivy-covered country house" width="640" height="432" loading="lazy">
         </div>
       </div>
     </section>
@@ -116,11 +117,8 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap split">
-        <div class="reveal">
-          <img src="../assets/img/workshop.webp" srcset="../assets/img/workshop-800.webp 800w, ../assets/img/workshop.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" alt="A group in high-visibility vests at a hands-on lime workshop" width="1400" height="630" loading="lazy">
-        </div>
+    <section class="section panel panel--navy">
+      <div class="wrap">
         <div class="reveal">
           <span class="eyebrow">Sharing the craft</span>
           <h2>Traditional materials, lasting futures</h2>
@@ -130,8 +128,7 @@
       </div>
     </section>
 
-    <section class="cta">
-      <img src="../assets/img/rubble-wall.webp" srcset="../assets/img/rubble-wall-800.webp 800w, ../assets/img/rubble-wall.webp 1600w" sizes="(max-width: 860px) 50vw, 100vw" alt="" width="1600" height="1066" loading="lazy">
+    <section class="cta panel panel--frost">
       <div class="wrap reveal">
         <span class="eyebrow">Work with us</span>
         <h2>Let’s talk about your building</h2>

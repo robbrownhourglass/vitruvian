@@ -385,3 +385,272 @@ p { margin: 0 0 1.1em; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ==========================================================================
+   Limewash theme (prototype, home page only: <body class="theme-wash">)
+   A fixed, screen-filling Limewash layer sits behind everything; the page
+   scrolls over it. Nothing is opaque: text is white or gold straight on the
+   wash, and panels are outlines only.
+   ========================================================================== */
+
+.theme-wash {
+  --w-base: #2c5068;          /* Limewash deepBlue base; flat fallback until the texture renders */
+  --w-deep: #1b3242;          /* text on gold */
+  --w-gold: #e2c47c;
+  --w-gold-bright: #efd79c;
+  --w-ink: #fff;
+  --w-soft: rgba(255, 255, 255, .88);
+  --w-line: rgba(255, 255, 255, .22);
+
+  background-color: var(--w-base);
+  color: var(--w-ink);
+}
+
+/* The wash: pinned to the screen, sized to the largest viewport height so the
+   mobile toolbar sliding in and out never resizes (and re-renders) it.
+   It opens on a pre-rendered wash (CSS, so it shows before any script runs);
+   main.js then renders a fresh coat into the canvas and morphs it in. */
+.theme-wash {
+  --wash-prerender: url("../assets/img/wash-prerender.webp");
+}
+@media (max-width: 600px) {
+  .theme-wash { --wash-prerender: url("../assets/img/wash-prerender-portrait.webp"); }
+}
+.theme-wash .wash-layer,
+.theme-wash .header-wash {
+  background-color: var(--w-base);
+  background-image: var(--wash-prerender);
+  background-position: center top;   /* 1:1 scale, so it lines up with the live render */
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.theme-wash .wash-layer {
+  position: fixed; top: 0; left: 0; z-index: -1;
+  width: 100%; height: 100vh; height: 100lvh;
+}
+.theme-wash .wash-layer canvas,
+.theme-wash .header-wash canvas {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0;   /* main.js fades each new coat in over the one before */
+}
+
+.theme-wash h1, .theme-wash h2, .theme-wash h3 { color: #fff; }
+.theme-wash p, .theme-wash li, .theme-wash .lead { color: var(--w-soft); }
+.theme-wash .eyebrow { color: var(--w-gold); }
+.theme-wash a { color: var(--w-gold); }
+.theme-wash a:hover { color: var(--w-gold-bright); }
+.theme-wash :focus-visible { outline-color: var(--w-gold); }
+.theme-wash h1, .theme-wash h2, .theme-wash .pull-quote { text-shadow: 0 1px 14px rgba(15, 30, 42, .35); }
+
+/* Buttons: gold primary, white outline secondary */
+.theme-wash .btn,
+.theme-wash .btn--light {
+  background: var(--w-gold); border-color: var(--w-gold); color: var(--w-deep);
+}
+.theme-wash .btn:hover,
+.theme-wash .btn--light:hover { background: var(--w-gold-bright); border-color: var(--w-gold-bright); color: var(--w-deep); }
+.theme-wash .btn--ghost,
+.theme-wash .btn--outline-light {
+  background: transparent; border-color: rgba(255, 255, 255, .7); color: #fff;
+}
+.theme-wash .btn--ghost:hover,
+.theme-wash .btn--outline-light:hover { background: #fff; border-color: #fff; color: var(--w-deep); }
+
+/* Header: no tint, no blur, no border. Its backdrop is the identical piece of
+   the fixed wash (.header-wash), so it looks fully transparent while
+   content scrolling up disappears behind it, fading out over --header-fade
+   instead of a hard edge. */
+.theme-wash .site-header {
+  --header-fade: 12px;
+  background: transparent;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 0; box-shadow: none;
+}
+.theme-wash .site-header.is-scrolled { border: 0; box-shadow: none; }
+/* The header's backdrop: the same pre-render and the same canvas frames as the
+   wash layer, fading out at its bottom edge */
+.theme-wash .header-wash {
+  position: absolute; z-index: -1;
+  top: 0; left: 0; right: 0; bottom: calc(-1 * var(--header-fade));
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - var(--header-fade)), transparent);
+          mask-image: linear-gradient(180deg, #000 calc(100% - var(--header-fade)), transparent);
+}
+.theme-wash .brand { color: #fff; }
+.theme-wash .nav a { color: #fff; }
+.theme-wash .nav a:hover, .theme-wash .nav a[aria-current="page"] { color: #fff; border-color: var(--w-gold); }
+.theme-wash .nav .btn, .theme-wash .nav .btn:hover { color: var(--w-deep); border-bottom-color: var(--w-gold); }
+.theme-wash .nav-toggle { color: #fff; }
+@media (max-width: 860px) {
+  .theme-wash .nav {
+    background: rgba(44, 80, 104, .55);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-color: var(--w-line);
+  }
+  .theme-wash .nav li a { border-color: var(--w-line); }
+}
+
+/* Banner: no photo, no overlay, just type on the wash */
+.theme-wash .hero { background: transparent; min-height: min(72vh, 640px); min-height: min(72svh, 640px); }
+.theme-wash .hero::after { display: none; }
+.theme-wash .hero .eyebrow { color: var(--w-gold); }
+.theme-wash .hero h1 .accent { color: var(--w-gold); }
+.theme-wash .hero p { color: var(--w-soft); }
+
+/* Sections: transparent, separated by a fading gold rule */
+.theme-wash .section,
+.theme-wash .section--stone,
+.theme-wash .section--teal,
+.theme-wash .cta,
+.theme-wash .site-footer { background: transparent; }
+.theme-wash .section, .theme-wash .cta, .theme-wash .site-footer { position: relative; }
+.theme-wash main > .section:not(.panel) + .section:not(.panel)::before,
+.theme-wash main > .section:not(.panel) + .cta:not(.panel)::before,
+.theme-wash .site-footer::before {
+  content: "";
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(var(--wrap), 100%); height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 196, 124, .55), transparent);
+}
+
+/* Intro: one centred column */
+.theme-wash .section--intro .wrap { max-width: 860px; text-align: center; }
+.theme-wash .section--intro .pull-quote {
+  border: 0; padding: 0; margin-bottom: 2rem;
+  font-size: clamp(2rem, 4.4vw, 3.1rem); color: #fff;
+}
+.theme-wash .section--intro .pull-quote::after {
+  content: ""; display: block; width: 48px; height: 1px; background: var(--w-gold); margin: 1.75rem auto 0;
+}
+.theme-wash .section--intro p:not(.pull-quote) { font-size: 1.08rem; max-width: 40rem; margin-left: auto; margin-right: auto; }
+.theme-wash .section--intro .btn { margin-top: .75rem; }
+
+/* Frosted cards: the wash shows through, blurred, so they read as sliding over it */
+.theme-wash .card,
+.theme-wash .person {
+  background: rgba(18, 36, 50, .42);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, .14);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(6, 16, 26, .28);
+}
+.theme-wash .card .num, .theme-wash .card .card-link, .theme-wash .person-head p { color: var(--w-gold); }
+.theme-wash .card .card-link:hover { color: var(--w-gold-bright); }
+.theme-wash .person-head img { box-shadow: 0 0 0 2px rgba(226, 196, 124, .7); }
+
+/* Panels: narrower than the screen, rounded and lifted, so the fixed wash is
+   visible on both sides as they scroll past */
+.theme-wash .panel {
+  width: min(calc(100% - 24px), calc(var(--wrap) + 48px));
+  margin: clamp(1.5rem, 4vw, 3rem) auto;
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgba(6, 16, 26, .4), 0 2px 8px rgba(6, 16, 26, .25);
+}
+.theme-wash .panel .wrap { padding-left: clamp(20px, 4vw, 48px); padding-right: clamp(20px, 4vw, 48px); }
+
+/* Solid deep navy */
+.theme-wash .panel--navy { background: #16293a; border: 1px solid rgba(226, 196, 124, .22); }
+
+/* Solid chalk: cream lime plaster (Limewash chalk pigment), dark text */
+.theme-wash .panel--chalk {
+  --c-ink: #1b3242;
+  --c-text: #3a4852;
+  background-color: #e4e0d4;
+  color: var(--c-text);
+}
+.theme-wash .panel--chalk h2,
+.theme-wash .panel--chalk h3 { color: var(--c-ink); text-shadow: none; }
+.theme-wash .panel--chalk p,
+.theme-wash .panel--chalk li { color: var(--c-text); }
+.theme-wash .panel--chalk .eyebrow { color: #86692a; }
+.theme-wash .panel--chalk a { color: #2c5068; }
+.theme-wash .panel--chalk a:hover { color: var(--c-ink); }
+.theme-wash .panel--chalk .range { border-top-color: rgba(27, 50, 66, .22); }
+.theme-wash .panel--chalk .note {
+  background: rgba(255, 255, 255, .55); color: var(--c-text);
+  border: 0; border-left: 3px solid #b8963a; max-width: 44rem;
+}
+
+/* Frosted: a light see-through panel */
+.theme-wash .panel--frost {
+  background: rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: 0 20px 50px rgba(6, 16, 26, .3);
+}
+
+/* Closing panel: text left, buttons right (stacked on small screens) */
+.theme-wash .cta.panel .wrap {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem 3rem;
+  text-align: left; padding-top: 0; padding-bottom: 0;
+}
+.theme-wash .cta.panel h2 { margin-bottom: .4rem; }
+.theme-wash .cta.panel p { margin: 0; max-width: 34rem; }
+.theme-wash .cta.panel .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
+.theme-wash .cta.panel h2, .theme-wash .cta.panel p { grid-column: 1; }
+.theme-wash .cta.panel .btn-row { grid-column: 2; grid-row: 2 / span 2; justify-content: flex-end; }
+@media (max-width: 760px) {
+  .theme-wash .cta.panel .wrap { grid-template-columns: 1fr; }
+  .theme-wash .cta.panel .btn-row { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+}
+
+/* Materials: ranges across the full width */
+.theme-wash #materials h2 { max-width: 20ch; }
+.theme-wash #materials .wrap > div > p:not(.note) { max-width: 44rem; }
+.theme-wash .ranges { grid-template-columns: repeat(4, 1fr); gap: 0 2rem; }
+@media (max-width: 960px) { .theme-wash .ranges { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .theme-wash .ranges { grid-template-columns: 1fr; } }
+
+/* Compliance */
+.theme-wash .compliance { border-top-color: var(--w-line); }
+.theme-wash .compliance strong { color: var(--w-gold); }
+
+/* Footer */
+.theme-wash .site-footer h4 { color: var(--w-gold); }
+.theme-wash .site-footer a { color: #fff; }
+.theme-wash .site-footer a:hover { color: var(--w-gold-bright); }
+.theme-wash .footer-base { border-top-color: var(--w-line); }
+
+/* Inner pages (About, Contact) in the wash theme */
+
+/* Page header: text straight on the wash */
+.theme-wash .page-hero { background: transparent; }
+.theme-wash .page-hero .eyebrow { color: var(--w-gold); }
+.theme-wash .page-hero p { color: var(--w-soft); }
+
+/* Team qualifications */
+.theme-wash .creds { border-top-color: var(--w-line); }
+.theme-wash .creds li { border-bottom-color: var(--w-line); color: var(--w-soft); }
+
+/* Contact details */
+.theme-wash .contact-list li { border-color: var(--w-line); }
+.theme-wash .contact-list .label { color: var(--w-gold); }
+.theme-wash .contact-list a { color: #fff; }
+.theme-wash .contact-list a:hover { color: var(--w-gold-bright); }
+
+/* Enquiry form: a frosted card, see-through fields with white text */
+.theme-wash .form {
+  background: rgba(18, 36, 50, .42);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(6, 16, 26, .28);
+}
+.theme-wash .field label { color: #fff; }
+.theme-wash .field input,
+.theme-wash .field select,
+.theme-wash .field textarea {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .28);
+  color: #fff;
+}
+.theme-wash .field input::placeholder,
+.theme-wash .field textarea::placeholder { color: rgba(255, 255, 255, .55); }
+.theme-wash .field input:focus,
+.theme-wash .field select:focus,
+.theme-wash .field textarea:focus { border-color: var(--w-gold); box-shadow: 0 0 0 3px rgba(226, 196, 124, .25); }
+.theme-wash .field select option { color: #1b3242; background: #fff; }   /* the native dropdown list stays readable */
+.theme-wash .field .error { color: #ffb8ab; }
+.theme-wash .field.invalid input,
+.theme-wash .field.invalid textarea { border-color: #ffb8ab; }
+.theme-wash .form-status { color: var(--w-soft); }

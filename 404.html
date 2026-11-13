@@ -32,5 +32,15 @@
     const seg = location.pathname.split("/")[1];
     if (location.hostname.endsWith("github.io") && seg) document.getElementById("home").href = "/" + seg + "/";
   </script>
+  <script src="/js/limewash.js"></script>
+  <script>
+    // Same settings as LIMEWASH in js/main.js (Deep blue, Subtle wash)
+    if (window.Limewash) Limewash.apply(document.body, {
+      seed: "random", colors: { deep: "#254659", base: "#2c5068", light: "#436174" }, darkness: 0,
+      count: 60, len: 0.5, wid: 0.2, dir: 80, spread: 0.7, curve: 0.5,
+      contrast: 0.25, opac: 0.35, dry: 0.5, bristle: 0.3, irr: 0.5, mottle: 0.45,
+      ridge: 0.2, relief: 0.3, light: 135, grain: 0.45
+    });
+  </script>
 </body>
 </html>
