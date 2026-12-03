@@ -11,23 +11,22 @@
   <meta property="og:title" content="About Vitruvian Lime">
   <meta property="og:description" content="Founded by conservation specialists Damien Condon and Caroline Kearns Gethings to offer a breathable, traditional alternative to modern materials.">
   <meta property="og:url" content="https://vitruvianlime.com/about/">
-  <meta property="og:image" content="https://vitruvianlime.com/assets/img/share.jpg">
+  <meta property="og:image" content="https://vitruvianlime.com/assets/img/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vitruvian Lime: Natural lime. Enduring character.">
+  <meta property="og:image:alt" content="Vitruvian Lime: natural lime building materials">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c3a40">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/CormorantGaramond-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Montserrat-400.woff2" crossorigin>
   <link rel="preload" as="image" href="../assets/img/wash-prerender.webp" media="(min-width: 601px)">
   <link rel="preload" as="image" href="../assets/img/wash-prerender-portrait.webp" media="(max-width: 600px)">
-  <link rel="stylesheet" href="../css/styles.css?v=12">
+  <link rel="stylesheet" href="../css/styles.css?v=29">
   <script src="../js/limewash.js?v=4" defer></script>
-  <script src="../js/main.js?v=14" defer></script>
+  <script src="../js/main.js?v=17" defer></script>
 </head>
 <body class="theme-wash">
   <div class="wash-layer" aria-hidden="true"><canvas></canvas></div>
@@ -37,8 +36,10 @@
     <div class="header-wash" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <a class="brand" href="../" aria-label="Vitruvian Lime home">
-        <img src="../assets/img/mark-gold.png" alt="" width="38" height="43">
-        <span>Vitruvian Lime</span>
+        <img src="../assets/brand/mark-gold-bright.svg" alt="" width="37" height="38">
+        <span class="brand-text">
+          <span class="brand-name">Vitruvian Lime</span>
+        </span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Main">
@@ -46,6 +47,7 @@
           <li><a href="../">Home</a></li>
           <li><a href="../#services">What we do</a></li>
           <li><a href="../about/" aria-current="page">About</a></li>
+          <li><a href="../family/">Our family</a></li>
           <li><a class="btn" href="../contact/">Contact</a></li>
         </ul>
       </nav>
@@ -122,8 +124,11 @@
         <div class="reveal">
           <span class="eyebrow">Sharing the craft</span>
           <h2>Traditional materials, lasting futures</h2>
-          <p>Lime is only as good as the hands that apply it. Alongside our materials and consultancy, we run hands-on workshops and practical training for homeowners, builders and professionals, and support those seeking recognised standards in traditional building conservation.</p>
-          <a class="btn btn--ghost" href="../contact/?topic=training">Ask about training</a>
+          <p>Lime is only as good as the hands that apply it. Through our sister businesses, Calx Renders and An&uacute; Heritage, the family runs hands-on workshops and practical training for homeowners, builders and professionals, and supports those seeking recognised standards in traditional building conservation.</p>
+          <div class="btn-row">
+            <a class="btn btn--ghost" href="../contact/?topic=training">Ask about training</a>
+            <a class="btn btn--ghost" href="../family/">Meet the family</a>
+          </div>
         </div>
       </div>
     </section>
@@ -145,8 +150,8 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="../">
-            <img src="../assets/img/mark-gold.png" alt="" width="38" height="43">
-            <span>Vitruvian Lime</span>
+            <img src="../assets/brand/mark-gold-bright.svg" alt="" width="37" height="38">
+            <span class="brand-text"><span class="brand-name">Vitruvian Lime</span></span>
           </a>
           <p>Traditional lime materials, conservation consultancy and training. Better places start here.</p>
         </div>
@@ -156,6 +161,7 @@
             <li><a href="../">Home</a></li>
             <li><a href="../#services">What we do</a></li>
             <li><a href="../about/">About</a></li>
+            <li><a href="../family/">Our family</a></li>
             <li><a href="../contact/">Contact</a></li>
           </ul>
         </div>

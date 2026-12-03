@@ -181,7 +181,7 @@ if (toggle) {
     })
   );
   // Close the menu if the screen widens past the mobile layout (e.g. rotating a tablet)
-  window.matchMedia("(min-width: 861px)").addEventListener("change", (e) => {
+  window.matchMedia("(min-width: 921px)").addEventListener("change", (e) => {
     if (e.matches) {
       document.body.classList.remove("nav-open");
       toggle.setAttribute("aria-expanded", "false");

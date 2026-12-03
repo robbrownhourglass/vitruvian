@@ -11,23 +11,22 @@
   <meta property="og:title" content="Vitruvian Lime | Natural lime. Enduring character.">
   <meta property="og:description" content="Traditional lime materials, conservation consultancy and hands-on training for historic and traditional buildings in Ireland.">
   <meta property="og:url" content="https://vitruvianlime.com/">
-  <meta property="og:image" content="https://vitruvianlime.com/assets/img/share.jpg">
+  <meta property="og:image" content="https://vitruvianlime.com/assets/img/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vitruvian Lime: Natural lime. Enduring character.">
+  <meta property="og:image:alt" content="Vitruvian Lime: natural lime building materials">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c3a40">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/CormorantGaramond-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Montserrat-400.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/wash-prerender.webp" media="(min-width: 601px)">
   <link rel="preload" as="image" href="assets/img/wash-prerender-portrait.webp" media="(max-width: 600px)">
-  <link rel="stylesheet" href="css/styles.css?v=12">
+  <link rel="stylesheet" href="css/styles.css?v=29">
   <script src="js/limewash.js?v=4" defer></script>
-  <script src="js/main.js?v=14" defer></script>
+  <script src="js/main.js?v=17" defer></script>
 </head>
 <body class="theme-wash">
   <div class="wash-layer" aria-hidden="true"><canvas></canvas></div>
@@ -37,8 +36,10 @@
     <div class="header-wash" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <a class="brand" href="./" aria-label="Vitruvian Lime home">
-        <img src="assets/img/mark-gold.png" alt="" width="38" height="43">
-        <span>Vitruvian Lime</span>
+        <img src="assets/brand/mark-gold-bright.svg" alt="" width="37" height="38">
+        <span class="brand-text">
+          <span class="brand-name">Vitruvian Lime</span>
+        </span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Main">
@@ -46,6 +47,7 @@
           <li><a href="./" aria-current="page">Home</a></li>
           <li><a href="./#services">What we do</a></li>
           <li><a href="about/">About</a></li>
+          <li><a href="family/">Our family</a></li>
           <li><a class="btn" href="contact/">Contact</a></li>
         </ul>
       </nav>
@@ -81,14 +83,14 @@
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">What we do</span>
-          <h2>Materials, advice and skills for traditional buildings</h2>
-          <p class="lead">Everything you need to repair and maintain historic masonry the right way, from the lime itself to the knowledge to use it well.</p>
+          <h2>Materials, craft and advice for traditional buildings</h2>
+          <p class="lead">Vitruvian Lime is one of a family of three: the lime itself, the craft to apply it, and the expertise to advise on it.</p>
         </div>
         <div class="cards">
           <article class="card reveal">
             <span class="num">01</span>
-            <h3>Lime materials</h3>
-            <p>Hot-mixed, non-hydraulic lime putty mortars, plasters and renders, made with matured lime putty and selected aggregates.</p>
+            <h3>Natural lime materials</h3>
+            <p>Hot-mixed, non-hydraulic lime putty mortars, plasters and renders from Vitruvian Lime, made with matured lime putty and selected aggregates.</p>
             <ul>
               <li>Bedding, packing and pointing mortars</li>
               <li>Scud, scratch and float coats</li>
@@ -98,27 +100,30 @@
           </article>
           <article class="card reveal">
             <span class="num">02</span>
-            <h3>Conservation consultancy</h3>
-            <p>Specialist guidance on the repair and care of historic buildings, drawing on decades of hands-on conservation masonry and built-heritage expertise.</p>
+            <h3>Construction and repair</h3>
+            <p>Calx Renders, our construction arm, applies lime on site: rendering, conservation and repair of historic buildings, carrying forward six generations of plastering and masonry craft.</p>
             <ul>
-              <li>Advice on appropriate materials and methods</li>
-              <li>Mortar analysis and testing</li>
-              <li>Statements of compliance on request</li>
+              <li>Lime renders and plastering</li>
+              <li>Conservation of historic buildings</li>
+              <li>Repair of traditional masonry</li>
+              <li>Training in working with lime</li>
             </ul>
-            <a class="card-link" href="contact/?topic=consultancy">Discuss your project &rarr;</a>
+            <a class="card-link" href="contact/?topic=construction">Talk to Calx Renders &rarr;</a>
           </article>
           <article class="card reveal">
             <span class="num">03</span>
-            <h3>Courses &amp; training</h3>
-            <p>Practical training for homeowners, builders and professionals working with traditional lime materials and methods.</p>
+            <h3>Heritage consultancy</h3>
+            <p>Anú Heritage, our consulting arm, is a built heritage consultancy with a proactive, holistic approach to the conservation of Ireland&rsquo;s historic buildings.</p>
             <ul>
-              <li>Hands-on lime workshops</li>
-              <li>Practical skills training</li>
-              <li>Support towards CPD accreditation</li>
+              <li>Built heritage advice</li>
+              <li>Conservation and sustainability guidance</li>
+              <li>Advice on appropriate materials and methods</li>
+              <li>Training in historic building conservation</li>
             </ul>
-            <a class="card-link" href="contact/?topic=training">Ask about courses &rarr;</a>
+            <a class="card-link" href="contact/?topic=consultancy">Talk to An&uacute; Heritage &rarr;</a>
           </article>
         </div>
+        <p class="family-more reveal"><a class="btn btn--ghost" href="family/">How the family fits together</a></p>
       </div>
     </section>
 
@@ -129,19 +134,19 @@
           <h2>A complete lime system, from first coat to finish</h2>
           <p>Our lime putty products are soft, flexible and vapour-permeable, compatible with historic stone and brick and suited to new work where a non-cementitious finish is needed.</p>
           <div class="ranges">
-            <div class="range">
+            <div class="range range--mortar">
               <h3>Mortars</h3>
               <p>Bedding, base bedding (hair or hemp), packing and pointing mortars, with fibre-reinforced options.</p>
             </div>
-            <div class="range">
+            <div class="range range--plaster">
               <h3>Plasters</h3>
               <p>Scud coat adhesion primers, scratch coats with animal hair or polypropylene fibres, and float coats.</p>
             </div>
-            <div class="range">
+            <div class="range range--render">
               <h3>Renders</h3>
               <p>Dub coats and float render coats for breathable external walls.</p>
             </div>
-            <div class="range">
+            <div class="range range--putty">
               <h3>Lime putty</h3>
               <p>Traditional matured lime putty, a base for mortars, plasters and limewash.</p>
             </div>
@@ -151,7 +156,7 @@
       </div>
     </section>
 
-    <section class="section section--teal panel panel--navy">
+    <section class="section section--teal panel panel--teal">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Why lime</span>
@@ -231,8 +236,8 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="./">
-            <img src="assets/img/mark-gold.png" alt="" width="38" height="43">
-            <span>Vitruvian Lime</span>
+            <img src="assets/brand/mark-gold-bright.svg" alt="" width="37" height="38">
+            <span class="brand-text"><span class="brand-name">Vitruvian Lime</span></span>
           </a>
           <p>Traditional lime materials, conservation consultancy and training. Better places start here.</p>
         </div>
@@ -242,6 +247,7 @@
             <li><a href="./">Home</a></li>
             <li><a href="./#services">What we do</a></li>
             <li><a href="about/">About</a></li>
+            <li><a href="family/">Our family</a></li>
             <li><a href="contact/">Contact</a></li>
           </ul>
         </div>

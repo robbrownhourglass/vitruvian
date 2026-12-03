@@ -11,23 +11,22 @@
   <meta property="og:title" content="Contact Vitruvian Lime">
   <meta property="og:description" content="Get in touch about lime materials, conservation consultancy, or courses and training.">
   <meta property="og:url" content="https://vitruvianlime.com/contact/">
-  <meta property="og:image" content="https://vitruvianlime.com/assets/img/share.jpg">
+  <meta property="og:image" content="https://vitruvianlime.com/assets/img/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vitruvian Lime: Natural lime. Enduring character.">
+  <meta property="og:image:alt" content="Vitruvian Lime: natural lime building materials">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c3a40">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/CormorantGaramond-500.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Montserrat-400.woff2" crossorigin>
   <link rel="preload" as="image" href="../assets/img/wash-prerender.webp" media="(min-width: 601px)">
   <link rel="preload" as="image" href="../assets/img/wash-prerender-portrait.webp" media="(max-width: 600px)">
-  <link rel="stylesheet" href="../css/styles.css?v=12">
+  <link rel="stylesheet" href="../css/styles.css?v=29">
   <script src="../js/limewash.js?v=4" defer></script>
-  <script src="../js/main.js?v=14" defer></script>
+  <script src="../js/main.js?v=17" defer></script>
 </head>
 <body class="theme-wash">
   <div class="wash-layer" aria-hidden="true"><canvas></canvas></div>
@@ -37,8 +36,10 @@
     <div class="header-wash" aria-hidden="true"><canvas></canvas></div>
     <div class="wrap">
       <a class="brand" href="../" aria-label="Vitruvian Lime home">
-        <img src="../assets/img/mark-gold.png" alt="" width="38" height="43">
-        <span>Vitruvian Lime</span>
+        <img src="../assets/brand/mark-gold-bright.svg" alt="" width="37" height="38">
+        <span class="brand-text">
+          <span class="brand-name">Vitruvian Lime</span>
+        </span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Main">
@@ -46,6 +47,7 @@
           <li><a href="../">Home</a></li>
           <li><a href="../#services">What we do</a></li>
           <li><a href="../about/">About</a></li>
+          <li><a href="../family/">Our family</a></li>
           <li><a class="btn" href="../contact/" aria-current="page">Contact</a></li>
         </ul>
       </nav>
@@ -114,7 +116,8 @@
             <select id="topic" name="enquiry_type">
               <option value="General enquiry">General enquiry</option>
               <option value="Materials &amp; ordering" data-topic="order">Materials &amp; ordering</option>
-              <option value="Conservation consultancy" data-topic="consultancy">Conservation consultancy</option>
+              <option value="Construction &amp; repair (Calx Renders)" data-topic="construction">Construction &amp; repair (Calx Renders)</option>
+              <option value="Heritage consultancy (Anú Heritage)" data-topic="consultancy">Heritage consultancy (An&uacute; Heritage)</option>
               <option value="Courses &amp; training" data-topic="training">Courses &amp; training</option>
             </select>
           </div>
@@ -139,8 +142,8 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="../">
-            <img src="../assets/img/mark-gold.png" alt="" width="38" height="43">
-            <span>Vitruvian Lime</span>
+            <img src="../assets/brand/mark-gold-bright.svg" alt="" width="37" height="38">
+            <span class="brand-text"><span class="brand-name">Vitruvian Lime</span></span>
           </a>
           <p>Traditional lime materials, conservation consultancy and training. Better places start here.</p>
         </div>
@@ -150,6 +153,7 @@
             <li><a href="../">Home</a></li>
             <li><a href="../#services">What we do</a></li>
             <li><a href="../about/">About</a></li>
+            <li><a href="../family/">Our family</a></li>
             <li><a href="../contact/">Contact</a></li>
           </ul>
         </div>
